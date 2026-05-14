@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Nebula Notepad · Dark Mode & Auto-Save</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="notepad-container">
+        <!-- Toolbar: classic notepad actions -->
+        <div class="toolbar">
+            <div class="tool-group">
+                <button class="tool-btn" id="newBtn" title="New file (clear content)">📄 New</button>
+                <button class="tool-btn" id="saveNowBtn" title="Save manually">💾 Save now</button>
+                <button class="tool-btn" id="copyBtn" title="Copy all text">📋 Copy</button>
+                <div class="separator"></div>
+                <button class="tool-btn" id="clearBtn" title="Clear editor">🗑️ Clear</button>
+            </div>
+            <div class="tool-group">
+                <button class="tool-btn" id="wordCountBtn" title="Word & character count">📊 Count</button>
+                <button class="tool-btn" id="themeToggleBtn" title="Switch Light/Dark (default dark)">🌙 Dark</button>
+            </div>
+            <div class="status-area">
+                <span class="status-badge" id="saveStatus">💾 auto-save ON</span>
+                <span class="status-badge" id="wordCountDisplay">0 words</span>
+            </div>
+        </div>
+
+        <!-- main text editor: classic notepad area -->
+        <div class="note-editor">
+            <textarea id="notepadText"
+                placeholder="Start typing... Your notes are automatically saved in your browser's local storage. Dark mode, auto-save, and classic notepad features ready."></textarea>
+        </div>
+
+        <div class="info-footer">
+            <div class="stats">
+                <span>📝 Characters: <span id="charCount">0</span></span>
+                <span>📖 Lines: <span id="lineCount">0</span></span>
+            </div>
+            <div class="autosave-indicator" id="autoSaveIcon">
+                <span class="saved-dot"></span> Auto-save active
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

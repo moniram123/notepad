@@ -1,0 +1,268 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* DARK MODE GLOBAL (default) */
+body {
+    background: #0f0f12;
+    font-family: 'Segoe UI', 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.5rem;
+    transition: background 0.2s ease;
+}
+
+/* main notepad container */
+.notepad-container {
+    max-width: 1300px;
+    width: 100%;
+    background: #1a1c22;
+    border-radius: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+/* toolbar — classic notepad utilities */
+.toolbar {
+    background: #111318;
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-bottom: 1px solid #2c2f3a;
+    align-items: center;
+    backdrop-filter: blur(2px);
+}
+
+.tool-group {
+    display: flex;
+    gap: 0.4rem;
+    background: #1e2029;
+    padding: 0.2rem 0.6rem;
+    border-radius: 40px;
+    align-items: center;
+}
+
+.tool-btn {
+    background: transparent;
+    border: none;
+    color: #d9e0ee;
+    font-size: 1.2rem;
+    font-weight: 500;
+    padding: 0.4rem 0.9rem;
+    border-radius: 28px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+}
+
+.tool-btn i {
+    font-style: normal;
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+.tool-btn:hover {
+    background: #2c2f3f;
+    color: white;
+}
+
+.tool-btn:active {
+    transform: scale(0.96);
+}
+
+.separator {
+    width: 1px;
+    height: 28px;
+    background: #2e3240;
+    margin: 0 4px;
+}
+
+.status-area {
+    margin-left: auto;
+    display: flex;
+    gap: 1rem;
+    font-size: 0.75rem;
+    background: #0b0d12;
+    padding: 0.3rem 1rem;
+    border-radius: 30px;
+    color: #9aa2bb;
+    font-family: monospace;
+}
+
+.status-badge {
+    background: #252832;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+}
+
+/* editable text area — feels like notepad */
+.note-editor {
+    padding: 1.8rem;
+}
+
+textarea {
+    width: 100%;
+    background: #0f1117;
+    border: 1px solid #2c2f3e;
+    border-radius: 1.4rem;
+    color: #eef2ff;
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 1rem;
+    line-height: 1.6;
+    padding: 1.4rem;
+    resize: vertical;
+    outline: none;
+    transition: border 0.15s, box-shadow 0.1s;
+    min-height: 65vh;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+textarea:focus {
+    border-color: #5f7ef2;
+    box-shadow: 0 0 0 2px rgba(95, 126, 242, 0.3);
+}
+
+/* info footer */
+.info-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.8rem;
+    background: #11131b;
+    border-top: 1px solid #232631;
+    font-size: 0.7rem;
+    color: #8d94b0;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.stats {
+    display: flex;
+    gap: 1rem;
+    letter-spacing: 0.3px;
+}
+
+.autosave-indicator {
+    background: #1f2a3a;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.saved-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #39d0a1;
+    border-radius: 50%;
+    margin-right: 6px;
+    box-shadow: 0 0 4px #39d0a1;
+}
+
+button {
+    user-select: none;
+}
+
+/* scrollbar to match dark mode */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1c22;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3a3f52;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5a5f78;
+}
+
+/* Light mode styles (applied via JavaScript) */
+body.light-mode {
+    background: #eef2ff;
+}
+
+body.light-mode .notepad-container {
+    background: #ffffff;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1), 0 0 0 1px #ddd;
+}
+
+body.light-mode .toolbar {
+    background: #f4f6fc;
+}
+
+body.light-mode .info-footer {
+    background: #f8fafd;
+    border-top-color: #e2e8f0;
+}
+
+body.light-mode textarea {
+    background: #ffffff;
+    color: #1e293b;
+    border-color: #cbd5e1;
+}
+
+body.light-mode .tool-btn {
+    color: #1e293b;
+}
+
+body.light-mode .tool-group {
+    background: #e2e8f0;
+}
+
+body.light-mode .status-area {
+    background: #eef2ff;
+    color: #475569;
+}
+
+body.light-mode .status-badge {
+    background: #cbd5e1;
+    color: #1e293b;
+}
+
+body.light-mode .autosave-indicator {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+@media (max-width: 680px) {
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .status-area {
+        margin-left: 0;
+        justify-content: space-between;
+    }
+
+    .tool-group {
+        justify-content: center;
+    }
+
+    .notepad-container {
+        border-radius: 1.5rem;
+    }
+
+    .note-editor {
+        padding: 1rem;
+    }
+}
